@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main(){
+int fd[2];
+char buffer[30];
+pid_t pid;
+
+pipe(fd); //se crea el pipe
+
+pid=fork(); //se crea el proceso hijo
+
+switch(pid)
+case -1: //Error
+    printf("Error al crear el hijo...");
+    exit(-1);
+case 0: //Hijo 
+        printf("El hijo se escribe en el pipe...\n");
+        write(fd[1], "Hola papi" , 10);
+        
+default: //Padre
+    wait(NULL);//espera que finalice el proceso hijo
+    printf("El Padre lee del pipe...\n");
+    read(fd[0] , buffer , 10);
+    printf("\tMENSAJE LEIDO: %s\n", buffer);
+
+}

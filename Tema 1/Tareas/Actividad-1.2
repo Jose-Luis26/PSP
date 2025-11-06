@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <string.h>
+int main(void){
+    int salida;
+    int fd[2];
+    pid_t pid;
+    char mensaje[]="Buenos dias Padre.\0";
+    char buffer[80];
+
+    pipe(fd); //creamos el pipe
+    pid=fork(); //creamos el proceso
+
+    switch(pid) {
+        case -1: //ERROR
+        printf("No se ha podido crear al Padre ...");
+        salida=-1;
+
+        case 0: //PADRE RECIBE
+        close (fd[0]); 
+        read(fd[1], buffer , sizeof(buffer)); //leo en el pipe
+        printf("\tEL PADRE recibe algo del pipe: %s\n" , buffer);
+        break;
+
+        default:
+        close(fd[1]);
+        close(fd[0],mensaje,strlen(mensaje));//escribo en el pipe
+        printf("EL HIJO ENVIA MENSAJE AL PADRE...\n");
+        wait(null);
+        break
+        salida=0;
+    }
+    return salida;
+
+}
